@@ -2,7 +2,8 @@
 
 **Plan version:** 1.0 · December 22, 2026  
 **Format:** self-directed learning, with AI-assisted review.  
-**Project goal:** build a 2D geometric world in which two players, connected to an authoritative server, can move and see each other's movement.
+**Project goal:** build a 2D geometric world in which two players, connected to an authoritative server, can move and see each other's movement.  
+**Current milestone:** M1 — World modeling and movement without graphics (not started). M0 is approved.
 
 > The main goal is not to ship a commercial game. It is to gain real knowledge of Rust, systems programming, computer graphics, simulation and networking. The student writes the code; AI agents act as tutors and reviewers.
 
@@ -54,7 +55,7 @@ The project can serve as a portfolio piece for backend, systems or graphics role
 
 A dedicated GPU is not required. The smoke test shows that Vulkan can present an image on this machine; it does not guarantee that every future use of Vulkan will be correct.
 
-**Pending:** `VK_LAYER_KHRONOS_validation` must be installed and enumerated before any Vulkan work. Install the validation tools if missing and verify that the layer is listed, for example on Arch-based systems:
+**Verified in M0:** `VK_LAYER_KHRONOS_validation` is installed and enumerated on the reference machine. It is required before any Vulkan work. On another machine, install the validation tools if missing and verify that the layer is listed, for example on Arch-based systems:
 
 ```bash
 sudo pacman -Syu vulkan-validation-layers
@@ -205,7 +206,8 @@ Once Cargo.lock is created in M0, the `--locked` commands prevent Cargo from cha
 
 ## M0 — Bootstrap and tooling
 
-**Suggested release:** v0.0.1
+**Suggested release:** v0.0.1  
+**Status:** APPROVED on December 28, 2026 · evidence in [docs/m0.md](docs/m0.md)
 
 ### Goal
 
@@ -220,22 +222,22 @@ Personally create the repository and a minimal reproducible workspace, without i
 
 ### Work
 
-- [ ] Confirm Rust and Cargo with `rustc --version` and `cargo --version`.
-- [ ] Verify that the rustfmt and clippy components are available.
-- [ ] Confirm `vkcube` and the validation layers on the machine.
-- [ ] Create a local Git repository and push it to GitHub when ready to publish.
-- [ ] Create the `client`, `server` and `protocol` packages inside the workspace; the first two as binaries, the third as a library.
-- [ ] Write an initial README with the goal and run commands.
-- [ ] Add Cargo.lock to version control and ignore target/ and generated artifacts.
-- [ ] Add this roadmap to the repository.
+- [x] Confirm Rust and Cargo with `rustc --version` and `cargo --version`.
+- [x] Verify that the rustfmt and clippy components are available.
+- [x] Confirm `vkcube` and the validation layers on the machine.
+- [x] Create a local Git repository and push it to GitHub when ready to publish.
+- [x] Create the `client`, `server` and `protocol` packages inside the workspace; the first two as binaries, the third as a library.
+- [x] Write an initial README with the goal and run commands.
+- [x] Add Cargo.lock to version control and ignore target/ and generated artifacts.
+- [x] Add this roadmap to the repository.
 
 ### Acceptance criteria
 
-- [ ] Cargo recognizes the three packages; `cargo metadata --no-deps --format-version 1` proves it.
-- [ ] `cargo check --workspace` and `cargo test --workspace` complete successfully.
-- [ ] `cargo run -p client` and `cargo run -p server` are distinct executables.
-- [ ] There are no premature networking or graphics dependencies.
-- [ ] The README lets another person reproduce these steps.
+- [x] Cargo recognizes the three packages; `cargo metadata --no-deps --format-version 1` proves it.
+- [x] `cargo check --workspace` and `cargo test --workspace` complete successfully.
+- [x] `cargo run -p client` and `cargo run -p server` are distinct executables.
+- [x] There are no premature networking or graphics dependencies.
+- [x] The README lets another person reproduce these steps.
 
 **Evidence:** command output, first commit and a tooling log.  
 **Checkpoint question:** how does a package differ from a crate? Why does sharing a workspace not mean sharing a process?
@@ -553,9 +555,9 @@ Connect the Vulkan client to the authoritative server. Both players have their o
 
 Tags are suggested milestone markers, not mandatory versions for every crate.
 
-| Milestone | Suggested tag | Initial status |
+| Milestone | Suggested tag | Status |
 |---|---|---|
-| M0 · Bootstrap | v0.0.1 | PENDING |
+| M0 · Bootstrap | v0.0.1 | APPROVED |
 | M1 · World and movement | v0.0.2 | PENDING |
 | M2 · Window and Vulkan | v0.0.3 | PENDING |
 | M3 · Triangle | v0.1.0 | PENDING |
@@ -564,7 +566,7 @@ Tags are suggested milestone markers, not mandatory versions for every crate.
 | M6 · Authoritative server | v0.4.0 | PENDING |
 | M7 · Multiplayer | v0.5.0 | PENDING |
 
-Statuses: PENDING, IN PROGRESS, IN REVIEW, BLOCKED, APPROVED. The verified graphics environment is preparation already done, but M0 still needs the repository and the remaining checks.
+Statuses: PENDING, IN PROGRESS, IN REVIEW, BLOCKED, APPROVED. M0 was approved on December 28, 2026; M1 is next.
 
 ### Progress log (copy per milestone into docs/progress.md or keep below)
 
@@ -733,8 +735,8 @@ If we finish the prototype, we may pick **a single** next topic: interpolation a
 
 1. Keep this document at the root of the repository.
 2. Open Codex or Claude Code in the project directory.
-3. Use the kickoff prompt for M0. Do not ask the agent to generate the workspace.
-4. Create the Cargo structure yourself and verify the tooling.
-5. Use the M0 review prompt. Save your evidence and fix the findings.
+3. Check the current milestone at the top of this document (now M1) and use the kickoff prompt from section 7 for it. Do not ask the agent to implement it.
+4. Do the readings, then write the code and tests yourself.
+5. Use the review prompt for that milestone. Save your evidence in `docs/` and fix the findings.
 
 **Golden rule:** if I can explain, reproduce and verify what I built, I am learning. If the AI wrote a solution I do not understand, the milestone is not finished yet.
